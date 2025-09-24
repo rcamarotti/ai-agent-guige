@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Build an AI Agent: Step-by-Step Guide</title>
+  <style>
+    body { margin:0; font-family:sans-serif; background:#0f172a; color:#e5e7eb; }
+    header, main, footer { max-width:1000px; margin:0 auto; padding:20px; }
+    nav {
+      position:sticky; top:0; background:#111827; padding:10px;
+      display:flex; gap:16px; border-bottom:1px solid #1f2937; z-index:100;
+    }
+    nav a { color:#60a5fa; text-decoration:none; font-weight:600; }
+    nav a:hover { text-decoration:underline; }
+    section { margin:40px 0; padding:20px; border:1px solid #1f2937; border-radius:10px; background:#1e293b; }
+    h2 { margin-top:0; }
+    pre { background:#0b1220; padding:12px; border-radius:8px; overflow:auto; }
+    code { color:#bfe0ff; }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <a href="#intro">Intro</a>
+    <a href="#arch">Architecture</a>
+    <a href="#n8n">n8n Path</a>
+    <a href="#langchain">LangChain Path</a>
+    <a href="#pitfalls">Pitfalls</a>
+    <a href="#advanced">Advanced</a>
+    <a href="#deploy">Deploy</a>
+  </nav>
+
+  <header id="intro">
+    <h1>Build an AI Agent, Step by Step</h1>
+    <p>A practical guide to creating AI agents with n8n or Python + LangChain.</p>
+  </header>
+
+  <main>
+    <section id="arch">
+      <h2>Architecture Overview</h2>
+      <p>Agents combine inputs, reasoning, actions, memory, and outputs...</p>
+    </section>
+
+    <section id="n8n">
+      <h2>Path A: n8n (No-Code)</h2>
+      <p>Step-by-step workflow setup...</p>
+    </section>
+
+    <section id="langchain">
+      <h2>Path B: Python + LangChain</h2>
+      <pre><code>from langchain.agents import initialize_agent
+# ...basic agent code here...</code></pre>
+    </section>
+
+    <section id="pitfalls">
+      <h2>Common Pitfalls</h2>
+      <ul>
+        <li>Data quality issues</li>
+        <li>Prompt drift</li>
+        <li>Tool failures</li>
+      </ul>
+    </section>
+
+    <!-- NEW ADVANCED SECTION -->
+    <section id="advanced">
+      <h2>Advanced: RAG + Memory</h2>
+      <p><strong>Retrieval-Augmented Generation (RAG):</strong> Ground your agent in company docs, reports, or filings.</p>
+      <pre><code>from langchain.vectorstores import FAISS
+from langchain.embeddings import OpenAIEmbeddings
+from langchain.chains import RetrievalQA
+
+# Load documents and create vector store
+embeddings = OpenAIEmbeddings()
+db = FAISS.from_texts(docs, embeddings)
+
+qa = RetrievalQA.from_chain_type(
+    llm=llm,
+    retriever=db.as_retriever()
+)
+
+response = qa.run("Summarize last quarter's transformation KPIs")</code></pre>
+
+      <p><strong>Memory:</strong> Track weekly digests and compare trends.</p>
+      <pre><code>from langchain.memory import ConversationBufferMemory
+
+memory = ConversationBufferMemory()
+agent = initialize_agent(tools, llm, memory=memory)
+
+agent.run("Summarize this week's progress and compare with last week")</code></pre>
+    </section>
+
+    <section id="deploy">
+      <h2>Deploy</h2>
+      <p>Host on GitHub Pages, Netlify, or Vercel...</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 • Built by Renan • Strategic Finance & AI Strategy</p>
+  </footer>
+</body>
+</html>
